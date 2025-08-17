@@ -1,0 +1,413 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Opacus Cloud Color Tokens */
+  --primary-1: #0B6FFF;
+  --primary-2: #6C5CE7;
+  --accent: #00D4FF;
+  --bg: #0F1724;
+  --surface: #0B1A2B;
+  --text: #E6EEF6;
+  --muted: #94A3B8;
+  --border: rgba(107, 92, 231, 0.2);
+  --glass-bg: rgba(11, 26, 43, 0.6);
+}
+
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Glass Morphism */
+.glass-morphism {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary-1) 0%, var(--primary-2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Opacus Gradient */
+.opacus-gradient {
+  background: linear-gradient(135deg, var(--primary-1) 0%, var(--primary-2) 100%);
+}
+
+/* Hover Glow */
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(107, 92, 231, 0.3);
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
+
+/* Button Styles */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-1), var(--primary-2));
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(11, 111, 255, 0.3);
+}
+
+.btn-primary.pulse {
+  animation: pulse 2.4s infinite;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: rgba(107, 92, 231, 0.1);
+  border-color: var(--primary-1);
+}
+
+/* Navigation */
+.nav-item {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  color: var(--text);
+  transform: translateY(-2px);
+  background: rgba(107, 92, 231, 0.1);
+}
+
+.nav-item.active {
+  color: white;
+  background: linear-gradient(135deg, var(--primary-1), var(--primary-2));
+  position: relative;
+}
+
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-1), var(--primary-2));
+  border-radius: 1px;
+}
+
+/* Feature Cards */
+.feature-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border-color: var(--primary-1);
+}
+
+.feature-card:hover .feature-icon {
+  transform: rotate(12deg) scale(1.1);
+}
+
+.feature-icon {
+  transition: transform 0.3s ease;
+}
+
+/* Timeline */
+.timeline-line {
+  stroke: var(--primary-2);
+  stroke-width: 2;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: draw-line 1s ease-out forwards;
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.timeline-step {
+  transition: all 0.3s ease;
+}
+
+.timeline-step.visible {
+  animation: step-pulse 0.6s ease-out;
+}
+
+@keyframes step-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Animations */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(11, 111, 255, 0.28); }
+  70% { box-shadow: 0 0 0 18px rgba(11, 111, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(11, 111, 255, 0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes glow {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Hero Background */
+.hero-bg {
+  background: radial-gradient(circle at 20% 50%, rgba(11, 111, 255, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(108, 92, 231, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 40% 80%, rgba(0, 212, 255, 0.05) 0%, transparent 50%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(11, 111, 255, 0.03) 50%, transparent 70%);
+  animation: data-stream 20s linear infinite;
+}
+
+@keyframes data-stream {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Sidebar Navigation */
+.sidebar-nav {
+  position: fixed;
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1rem;
+  width: 200px;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.5rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.sidebar-nav-item:hover {
+  background: rgba(107, 92, 231, 0.1);
+  color: var(--text);
+  transform: translateX(4px);
+}
+
+.sidebar-nav-item.active {
+  background: linear-gradient(135deg, var(--primary-1), var(--primary-2));
+  color: white;
+}
+
+.sidebar-nav-item svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.75rem;
+}
+
+/* Icon Colors */
+.icon-key { color: #3b82f6; }
+.icon-vault { color: #8b5cf6; }
+.icon-shard { color: #a855f7; }
+.icon-echo { color: #06b6d4; }
+.icon-exchange { color: #f59e0b; }
+.icon-link { color: #10b981; }
+.icon-codex { color: #6b7280; }
+
+/* Count Up Animation */
+.count-up {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chat Bubble */
+.chat-bubble {
+  position: relative;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--border);
+}
+
+.chat-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 1rem;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid var(--border);
+}
+
+/* Typing Indicator */
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary-1);
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-10px); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .sidebar-nav {
+    position: static;
+    transform: none;
+    width: 100%;
+    margin-bottom: 2rem;
+    left: auto;
+    top: auto;
+  }
+  
+  .hero-bg::before {
+    animation-duration: 30s;
+  }
+}
+
+/* Utility Classes */
+.shadow-op-md {
+  box-shadow: 0 4px 6px -1px rgba(11, 111, 255, 0.1), 0 2px 4px -1px rgba(11, 111, 255, 0.06);
+}
+
+.shadow-op-lg {
+  box-shadow: 0 10px 15px -3px rgba(11, 111, 255, 0.1), 0 4px 6px -2px rgba(11, 111, 255, 0.05);
+}
+
+.border-op {
+  border-color: var(--border);
+}
+
+.bg-surface {
+  background-color: var(--surface);
+}
+
+.text-primary {
+  color: var(--primary-1);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+/* Focus States */
+.focus-ring:focus {
+  outline: 2px solid var(--primary-1);
+  outline-offset: 2px;
+}
+
+/* Loading States */
+.skeleton {
+  background: linear-gradient(90deg, var(--surface) 25%, rgba(107, 92, 231, 0.1) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
